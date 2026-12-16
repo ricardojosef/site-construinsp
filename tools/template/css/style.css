@@ -378,3 +378,68 @@ button, input, select { font: inherit; color: inherit; }
   .timeline li { padding: 0 0 1.8rem 1.6rem; }
   .timeline li::before { top: .55rem; left: -5px; }
 }
+
+/* ==========================================================
+   Identidade Construinsp: círculos dos destaques do Instagram
+   ========================================================== */
+:root {
+  --hl-ring: #d5dbe4; --hl-navy: #0d3c66; --hl-deep: #0a2e4e; --hl-teal: #007d9b; --hl-line: #3cc6de;
+}
+[data-theme="noir"] { --hero-overlay: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 86%, transparent) 38%, transparent 70%); }
+
+/* Disco de destaque (anel claro + disco marinho + círculos sobrepostos) */
+.hl { --s: 64px; display: inline-block; flex: none; width: var(--s); height: var(--s); border-radius: 50%; border: max(2px, calc(var(--s) * .028)) solid var(--hl-ring); padding: calc(var(--s) * .04); transition: transform .4s var(--ease), border-color .3s; }
+.hl--sm { --s: 60px; } .hl--lg { --s: 92px; } .hl--xl { --s: 128px; }
+.hl__disk { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--hl-navy); color: #fff; }
+.hl__disk::before { content: ""; position: absolute; z-index: -1; width: 100%; height: 100%; border-radius: 50%; background: var(--hl-deep); top: -34%; right: -42%; }
+.hl__disk::after { content: ""; position: absolute; z-index: -1; width: 58%; height: 58%; border-radius: 50%; background: var(--hl-teal); right: -14%; bottom: -14%; }
+.hl__ico { width: 50%; height: 50%; stroke-width: 1.25; }
+.hl__ico .t { stroke: var(--hl-line); }
+.hl__ico .f { fill: var(--hl-line); stroke: none; }
+.hl--sm .hl__ico { stroke-width: 1.5; }
+
+/* Barra de destaques */
+.highlights { position: relative; z-index: 2; padding: 40px 0 34px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--hl-navy) 18%, transparent)); }
+.highlights__row { display: flex; justify-content: center; gap: clamp(1.2rem, 4vw, 3.4rem); }
+.highlight { display: flex; flex-direction: column; align-items: center; gap: .7rem; font-size: .86rem; font-weight: 500; color: var(--text); text-align: center; }
+.highlight:hover .hl, .highlight:focus-visible .hl { transform: translateY(-4px); border-color: var(--accent-2); }
+.highlight__label { white-space: nowrap; }
+
+/* Círculos decorativos grandes */
+.section:has(> .deco), .hero { overflow: hidden; }
+.section > .container, .section > .carousel { position: relative; z-index: 1; }
+.deco { position: absolute; z-index: 0; width: 520px; height: 520px; border-radius: 50%; overflow: hidden; background: var(--hl-navy); opacity: .55; pointer-events: none;
+  box-shadow: 0 0 0 18px var(--bg), 0 0 0 20px color-mix(in srgb, var(--hl-ring) 14%, transparent); }
+.deco::before { content: ""; position: absolute; width: 100%; height: 100%; border-radius: 50%; background: var(--hl-deep); top: -34%; right: -42%; }
+.deco::after { content: ""; position: absolute; width: 58%; height: 58%; border-radius: 50%; background: var(--hl-teal); right: -14%; bottom: -14%; opacity: .8; }
+.section--alt > .deco { box-shadow: 0 0 0 18px var(--bg-2), 0 0 0 20px color-mix(in srgb, var(--hl-ring) 14%, transparent); }
+.deco--hero { z-index: 0; left: -260px; bottom: -300px; width: 600px; height: 600px; opacity: .45; }
+.deco--r { top: 6%; right: -300px; }
+.deco--l { top: 14%; left: -320px; width: 460px; height: 460px; }
+.deco--r2 { bottom: -220px; right: -240px; width: 440px; height: 440px; }
+.deco--l2 { top: -160px; left: -260px; width: 420px; height: 420px; }
+.deco--cta { top: -200px; right: -220px; width: 480px; height: 480px; opacity: .6; z-index: 0; }
+.hero__inner { position: relative; z-index: 1; }
+
+/* Logo */
+.brand__logo { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--hl-ring); }
+.brand--footer .brand__logo { width: 58px; height: 58px; }
+.about__photo .about__seal { position: absolute; left: 18px; bottom: 18px; width: 92px; height: 92px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--bg-2), 0 0 0 7px var(--hl-ring), 0 18px 40px rgba(0,0,0,.45); }
+
+/* Cartões de serviço sem foto: disco de destaque no centro */
+.tcard__media--icon { background: radial-gradient(circle at 70% 30%, color-mix(in srgb, var(--hl-navy) 70%, transparent), transparent 70%), var(--bg-3); }
+.tcard__media--icon .hl__ico { width: 50%; height: 50%; opacity: 1; }
+
+/* Linha do tempo com pontos no estilo destaque */
+.timeline li::before { background: var(--hl-teal); box-shadow: 0 0 0 3px var(--bg-2), 0 0 0 5px var(--hl-ring); }
+
+@media (max-width: 760px) {
+  .highlights { padding: 26px 0 22px; }
+  .highlights__row { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 1.1rem; padding: 6px 4px; }
+  .highlights__row::-webkit-scrollbar { display: none; }
+  .highlight .hl--lg { --s: 74px; }
+  .highlight { font-size: .78rem; }
+  .deco { width: 340px; height: 340px; }
+  .deco--hero { display: none; }
+  .about__photo .about__seal { width: 70px; height: 70px; left: 14px; bottom: 14px; }
+}

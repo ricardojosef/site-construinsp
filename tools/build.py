@@ -24,7 +24,7 @@ TPL = Path(__file__).resolve().parent / "template"
 
 THEMES = {
     "noir": {
-        "theme_color": "#07080b",
+        "theme_color": "#05162a",
         "fonts_url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Pinyon+Script&display=swap",
     },
     "classico": {
@@ -66,6 +66,11 @@ ICONS = {
     "building": '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
     "trend": '<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
     "hardhat": '<path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5M14 6a6 6 0 0 1 6 6v3M4 15v-3a6 6 0 0 1 6-6"/><rect x="2" y="15" width="20" height="4" rx="1"/>',
+    "hl_star": '<path d="M11.5 3.3a.53.53 0 0 1 .95 0l2.31 4.68a2.1 2.1 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.1 2.1 0 0 0-.6 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.6-2.43a2.1 2.1 0 0 0-1.97 0l-4.6 2.43a.53.53 0 0 1-.77-.56l.88-5.13a2.1 2.1 0 0 0-.6-1.88L2.16 10.8a.53.53 0 0 1 .3-.9l5.16-.76a2.1 2.1 0 0 0 1.6-1.16z"/><path class="t f" d="M12 9.6l.95 1.9 2.1.3-1.52 1.48.36 2.1L12 14.4l-1.89.98.36-2.1-1.52-1.48 2.1-.3z"/>',
+    "hl_arrows": '<path d="M4 8h15M15 4l4 4-4 4"/><path class="t" d="M20 16H5M9 12l-4 4 4 4"/>',
+    "hl_projeto": '<path d="M5.5 9.5 11 5l7.5 3.5-4.5 4.5z"/><path class="t" d="M14 13l4.5-4.5M16.5 11.2l-1.6-1.4"/><rect x="3" y="16" width="18" height="4" rx=".4"/><path d="M7 16v1.6M11 16v1.6M15 16v1.6M19 16v1.6"/>',
+    "hl_vistoria": '<path d="M3 3h18M8 3v4"/><path class="t" d="M14 3l3.5 4"/><rect x="7" y="7" width="10" height="14" rx=".4"/><path d="M9.5 10h1.5M13 10h1.5M9.5 13h1.5M13 13h1.5M9.5 16h1.5M13 16h1.5"/>',
+    "hl_orcamento": '<path d="M3.5 4h17v11.5H10l-4.5 4v-4h-2z"/><path class="t" d="M12 6.2v7.6M14.4 7.8c-.5-.7-1.3-1-2.4-1-1.3 0-2.3.6-2.3 1.6 0 2.3 4.8 1.2 4.8 3.5 0 1-1 1.7-2.4 1.7-1.1 0-2-.4-2.5-1.2"/>',
     "microscope": '<path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>',
 }
 
@@ -120,7 +125,7 @@ def main():
         if key not in b:
             sys.exit(f"briefing sem o campo obrigatório: {key}")
     b["whatsapp"] = re.sub(r"\D", "", b["whatsapp"])
-    for opt in ("cores", "para_quem", "depoimentos", "resultados", "rodape", "rqe", "email",
+    for opt in ("cores", "logo", "destaques", "para_quem", "depoimentos", "resultados", "rodape", "rqe", "email",
                 "instagram", "dominio", "especialidade", "preloader", "genero", "registro", "local_titulo", "local_destaque"):
         b.setdefault(opt, None)
     if b.get("dominio"):
