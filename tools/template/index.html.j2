@@ -1,0 +1,356 @@
+{%- set prof_nome = nome -%}
+{%- macro icon(name, cls="ico") -%}
+<svg class="{{ cls }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ ICONS.get(name, ICONS["sparkle"]) | safe }}</svg>
+{%- endmacro -%}
+{%- macro title(t, d, tag="h2") -%}
+<{{ tag }} class="title">{{ t }} <em>{{ d }}</em></{{ tag }}>
+{%- endmacro -%}
+{%- macro eyebrow(text, ic="sparkle") -%}
+<p class="eyebrow">{{ icon(ic) }}<span>{{ text }}</span></p>
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="{{ tema }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ seo.title }}</title>
+<meta name="description" content="{{ seo.description }}">
+<meta name="theme-color" content="{{ THEME.theme_color }}">
+{% if dominio %}<link rel="canonical" href="{{ dominio }}/">{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{{ seo.title }}">
+<meta property="og:description" content="{{ seo.description }}">
+{% if dominio %}<meta property="og:url" content="{{ dominio }}/">
+<meta property="og:image" content="{{ dominio }}/{{ hero.imagem }}">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,{{ FAVICON }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{{ THEME.fonts_url }}" rel="stylesheet">
+<link rel="preload" as="image" href="{{ hero.imagem }}">
+<link rel="stylesheet" href="css/style.css">
+{% if cores %}<style>:root{ {% if cores.accent %}--accent: {{ cores.accent }};{% endif %}{% if cores.accent_2 %} --accent-2: {{ cores.accent_2 }};{% endif %}{% if cores.on_accent %} --on-accent: {{ cores.on_accent }};{% endif %}{% if cores.bg %} --bg: {{ cores.bg }};{% endif %}{% if cores.bg_2 %} --bg-2: {{ cores.bg_2 }};{% endif %}{% if cores.bg_3 %} --bg-3: {{ cores.bg_3 }};{% endif %} }</style>{% endif %}
+<script type="application/ld+json">{{ JSONLD | safe }}</script>
+</head>
+<body>
+{% if preloader %}
+<div class="preloader" aria-hidden="true">
+  <div class="preloader__mark">{{ MONOGRAM }}</div>
+  <span class="preloader__name">{{ prof_nome }}</span>
+  <span class="preloader__count">0%</span>
+</div>
+{% endif %}
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="#inicio" class="brand" aria-label="{{ prof_nome }} — início">
+      <span class="brand__mark">{{ MONOGRAM }}</span>
+      <span class="brand__text"><strong>{{ prof_nome }}</strong><small>{{ titulo_profissional }}</small></span>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      {% if resultados %}<a href="#antes-depois">Antes e depois</a>{% endif %}
+      <a href="#sobre">Quem somos</a>
+      <a href="#local">Onde atuamos</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a href="#orcamento" class="btn btn--sm btn--primary header__cta">Orçamento</a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero__media">
+    <picture>
+      {% if hero.imagem_mobile %}<source media="(max-width: 760px)" srcset="{{ hero.imagem_mobile }}">{% endif %}
+      <img src="{{ hero.imagem }}" alt="{{ hero.alt or ('Ambiente reformado pela ' ~ prof_nome) }}" fetchpriority="high">
+    </picture>
+    <div class="hero__glow"></div>
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="pill">{{ icon("pin") }}Obras em <strong>{{ cidade }}</strong></p>
+      {{ title(hero.titulo, hero.destaque, "h1") }}
+      <p class="hero__sub">{{ hero.subtitulo }}</p>
+      <div class="hero__ctas">
+        <a href="#orcamento" class="btn btn--primary">{{ hero.cta_primario }} {{ icon("arrow") }}</a>
+        <a href="#{{ 'antes-depois' if resultados else 'servicos' }}" class="btn btn--ghost">{{ hero.cta_secundario }}</a>
+      </div>
+      {% if registro %}<p class="hero__reg">{{ registro }}</p>{% endif %}
+    </div>
+    {% if hero.badges %}
+    <ul class="hero__badges">
+      {% for b in hero.badges %}
+      <li class="glass badge{% if b.ponto %} badge--live{% endif %}"><strong>{{ b.titulo }}</strong><span>{{ b.texto }}</span></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  <a href="#beneficios" class="scroll-cue" aria-label="Rolar">Role<span></span></a>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="section" id="beneficios">
+  <div class="container">
+    <header class="section__head center" data-reveal>
+      {{ eyebrow(beneficios.eyebrow or "Diferenciais", "shield") }}
+      {{ title(beneficios.titulo, beneficios.destaque) }}
+      {% if beneficios.subtitulo %}<p class="lead">{{ beneficios.subtitulo }}</p>{% endif %}
+    </header>
+    <div class="grid grid--benefits">
+      {% for b in beneficios.itens %}
+      <article class="card glass" data-reveal style="--d: {{ loop.index0 * 80 }}ms">
+        <span class="card__icon">{{ icon(b.icone) }}</span>
+        <h3>{{ b.titulo }}</h3>
+        <p>{{ b.texto }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="section section--alt" id="servicos">
+  <div class="container">
+    <header class="section__head split" data-reveal>
+      <div>
+        {{ eyebrow(tratamentos.eyebrow or "Serviços", "hammer") }}
+        {{ title(tratamentos.titulo, tratamentos.destaque) }}
+      </div>
+      <div class="carousel__ctrl">
+        <span class="carousel__count"><b>01</b>/ {{ "%02d" | format(tratamentos.itens | length) }}</span>
+        <button class="round" data-dir="-1" aria-label="Anterior">{{ icon("arrow", "ico flip") }}</button>
+        <button class="round" data-dir="1" aria-label="Próximo">{{ icon("arrow") }}</button>
+      </div>
+    </header>
+  </div>
+  <div class="carousel" tabindex="0" aria-label="Lista de serviços">
+    {% for t in tratamentos.itens %}
+    <article class="tcard glass">
+      <div class="tcard__media{% if not t.imagem %} tcard__media--icon{% endif %}">
+        {% if t.imagem %}<img src="{{ t.imagem }}" alt="{{ t.titulo }}" loading="lazy">{% else %}{{ icon(t.icone or "sparkle") }}{% endif %}
+        <span class="tcard__num">{{ "%02d" | format(loop.index) }}</span>
+      </div>
+      <div class="tcard__body">
+        {% if t.categoria %}<span class="tcard__cat">{{ t.categoria }}</span>{% endif %}
+        <h3>{{ t.titulo }}</h3>
+        {% if t.texto %}<p>{{ t.texto }}</p>{% endif %}
+        {% if t.tags %}<ul class="tags">{% for tg in t.tags %}<li>{{ tg }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="container center"><a href="#orcamento" class="btn btn--ghost" data-reveal>Pedir orçamento</a></div>
+</section>
+
+{% if resultados %}
+<!-- ANTES E DEPOIS -->
+<section class="section" id="antes-depois">
+  <div class="container">
+    <header class="section__head center" data-reveal>
+      {{ eyebrow(resultados.eyebrow or "Antes e depois", "sparkle") }}
+      {{ title(resultados.titulo, resultados.destaque) }}
+      {% if resultados.subtitulo %}<p class="lead">{{ resultados.subtitulo }}</p>{% endif %}
+    </header>
+    <div class="grid grid--ba">
+      {% for c in resultados.comparacoes %}
+      <figure class="ba glass" data-reveal style="--d: {{ loop.index0 * 80 }}ms">
+        <div class="ba__frame" style="--pos: 50%">
+          <img class="ba__img" src="{{ c.depois }}" alt="Depois — {{ c.legenda }}" loading="lazy">
+          <img class="ba__img ba__img--before" src="{{ c.antes }}" alt="Antes — {{ c.legenda }}" loading="lazy">
+          <span class="ba__tag ba__tag--l">Antes</span><span class="ba__tag ba__tag--r">Depois</span>
+          <span class="ba__handle" aria-hidden="true"><span>{{ icon("arrow", "ico flip") }}{{ icon("arrow") }}</span></span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois — {{ c.legenda }}">
+        </div>
+        <figcaption><strong>{{ c.legenda }}</strong>{% if c.local %}<span>{{ c.local }}</span>{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    {% if resultados.aviso %}<p class="fineprint center">{{ resultados.aviso }}</p>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+<!-- SOBRE -->
+<section class="section section--alt" id="sobre">
+  <div class="container about">
+    <figure class="about__photo" data-reveal>
+      <img src="{{ sobre.imagem }}" alt="{{ sobre.alt or ('Obra entregue pela ' ~ prof_nome) }}" loading="lazy">
+    </figure>
+    <div class="about__text" data-reveal>
+      {{ eyebrow(sobre.eyebrow or "Quem somos", "user") }}
+      {{ title(sobre.titulo, sobre.destaque) }}
+      {% if especialidade %}<p class="about__role">{{ especialidade }}</p>{% endif %}
+      {% for p in sobre.paragrafos %}<p>{{ p }}</p>{% endfor %}
+      {% if registro %}<p class="about__reg">{{ registro }}</p>{% endif %}
+      <a href="#orcamento" class="btn btn--primary">{{ sobre.cta or "Quero um orçamento" }}</a>
+    </div>
+  </div>
+  {% if sobre.formacao %}
+  <div class="container">
+    {% if sobre.formacao_titulo %}<p class="eyebrow timeline__label" data-reveal>{{ icon("calendar") }}<span>{{ sobre.formacao_titulo }}</span></p>{% endif %}
+    <ol class="timeline" data-reveal>
+      {% for f in sobre.formacao %}
+      <li><span class="timeline__year">{{ f.ano }}</span><strong>{{ f.titulo }}</strong><p>{{ f.texto }}</p></li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+</section>
+
+{% if para_quem %}
+<!-- PARA QUEM -->
+<section class="section" id="para-quem">
+  <div class="container forwho">
+    <header data-reveal>
+      {{ eyebrow(para_quem.eyebrow or "Para quem é", "user") }}
+      {{ title(para_quem.titulo, para_quem.destaque) }}
+    </header>
+    <ul class="checklist" data-reveal>
+      {% for i in para_quem.itens %}<li>{{ icon("check") }}<span>{{ i }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if depoimentos %}
+<!-- DEPOIMENTOS -->
+<section class="section" id="depoimentos">
+  <div class="container">
+    <header class="section__head center" data-reveal>
+      {{ eyebrow(depoimentos.eyebrow or "Avaliações", "star") }}
+      {{ title(depoimentos.titulo, depoimentos.destaque) }}
+    </header>
+    {% if depoimentos.itens %}
+    <div class="grid grid--testimonials">
+      {% for d in depoimentos.itens %}
+      <blockquote class="card glass quote" data-reveal style="--d: {{ loop.index0 * 80 }}ms">
+        <p>“{{ d.texto }}”</p>
+        <footer><strong>{{ d.nome }}</strong>{% if d.fonte %}<span>via {{ d.fonte }}</span>{% endif %}</footer>
+      </blockquote>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if depoimentos.link_avaliacoes %}
+    <div class="center"><a class="btn btn--ghost" href="{{ depoimentos.link_avaliacoes }}" target="_blank" rel="noopener">{{ depoimentos.link_texto or "Ver todas as avaliações" }} {{ icon("arrow") }}</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<!-- FAQ -->
+<section class="section section--alt" id="duvidas">
+  <div class="container faq">
+    <header data-reveal>
+      {{ eyebrow(faq.eyebrow or "Dúvidas", "chat") }}
+      {{ title(faq.titulo, faq.destaque) }}
+      <p class="lead">Não encontrou sua pergunta? Fale direto com a gente.</p>
+      <a class="btn btn--ghost" href="{{ WA_LINK }}" target="_blank" rel="noopener">{{ icon("chat") }} Perguntar no WhatsApp</a>
+    </header>
+    <div class="faq__list" data-reveal>
+      {% for q in faq.itens %}
+      <details class="faq__item glass"{% if loop.first %} open{% endif %}>
+        <summary>{{ q.p }}<span class="faq__plus" aria-hidden="true"></span></summary>
+        <p>{{ q.r }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ONDE ATUAMOS -->
+<section class="section" id="local">
+  <div class="container">
+    <header class="section__head center" data-reveal>
+      {{ eyebrow("Onde atuamos", "pin") }}
+      {{ title(local_titulo or "Atendemos perto de", local_destaque or "você") }}
+    </header>
+    <div class="locations locations--{{ locais | length }}">
+      {% for l in locais %}
+      <article class="location card glass" data-reveal>
+        {% if l.maps_embed %}<div class="location__map"><iframe src="{{ l.maps_embed }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa — {{ l.nome }}"></iframe></div>{% endif %}
+        <div class="location__body">
+          <h3>{{ l.nome }}</h3>
+          <p>{{ l.endereco }}{% if l.cidade %}<br>{{ l.cidade }}{% endif %}</p>
+          {% if l.horarios %}<p class="muted">{{ icon("clock") }} {{ l.horarios }}</p>{% endif %}
+          <div class="location__ctas">
+            <a class="btn btn--primary btn--sm" target="_blank" rel="noopener" href="{{ wa_link(l.bairro) }}">Orçamento {% if locais|length > 1 %}em {{ l.bairro }}{% else %}pelo WhatsApp{% endif %}</a>
+            {% if l.maps_url %}<a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="{{ l.maps_url }}">Ver no mapa</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section class="section cta" id="orcamento">
+  {% if agendamento.imagem_fundo %}<div class="cta__bg" style="background-image: url('{{ agendamento.imagem_fundo }}')" aria-hidden="true"></div>{% endif %}
+  <div class="container cta__inner">
+    <div class="cta__text" data-reveal>
+      {{ eyebrow(agendamento.eyebrow or "Orçamento", "calendar") }}
+      {{ title(agendamento.titulo, agendamento.destaque) }}
+      {% if agendamento.subtitulo %}<p class="lead">{{ agendamento.subtitulo }}</p>{% endif %}
+      <ul class="checklist checklist--sm">
+        {% for g in agendamento.garantias %}<li>{{ icon("check") }}<span>{{ g }}</span></li>{% endfor %}
+      </ul>
+    </div>
+    <form class="form glass" data-wa="{{ whatsapp }}" data-msg="{{ whatsapp_msg }}" data-reveal>
+      <label>Seu nome<input name="nome" required autocomplete="name" placeholder="Como podemos te chamar?"></label>
+      <label>WhatsApp<input name="tel" type="tel" required autocomplete="tel" placeholder="(51) 00000-0000"></label>
+      <label>Tipo de obra
+        <select name="interesse">{% for i in agendamento.interesses %}<option>{{ i }}</option>{% endfor %}</select>
+      </label>
+      <label>Bairro / cidade do imóvel<input name="local" autocomplete="address-level2" placeholder="Ex.: Auxiliadora, Porto Alegre"></label>
+      <fieldset class="periods"><legend>Melhor horário para contato</legend>
+        {% for p in agendamento.periodos %}<label class="chip"><input type="radio" name="periodo" value="{{ p }}"{% if loop.first %} checked{% endif %}><span>{{ p }}</span></label>{% endfor %}
+      </fieldset>
+      <button class="btn btn--primary btn--block" type="submit">{{ icon("chat") }} Pedir orçamento pelo WhatsApp</button>
+      <p class="fineprint">Seus dados não são armazenados neste site: a mensagem é aberta no seu WhatsApp. <a href="politica-de-privacidade.html">Privacidade</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <a href="#inicio" class="brand"><span class="brand__mark">{{ MONOGRAM }}</span><span class="brand__text"><strong>{{ prof_nome }}</strong><small>{{ titulo_profissional }}</small></span></a>
+      {% if rodape and rodape.tagline %}<p class="muted">{{ rodape.tagline }}</p>{% endif %}
+      {% if registro %}<p class="muted">{{ registro }}</p>{% endif %}
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <a href="#servicos">Serviços</a>{% if resultados %}<a href="#antes-depois">Antes e depois</a>{% endif %}<a href="#sobre">Quem somos</a><a href="#duvidas">Dúvidas</a><a href="#orcamento">Orçamento</a>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <a href="{{ WA_LINK }}" target="_blank" rel="noopener">WhatsApp {{ whatsapp_fmt }}</a>
+      {% if email %}<a href="mailto:{{ email }}">{{ email }}</a>{% endif %}
+      {% if instagram %}<a href="https://instagram.com/{{ instagram }}" target="_blank" rel="noopener">@{{ instagram }}</a>{% endif %}
+      {% for l in locais %}<span class="muted">{{ l.nome }}</span>{% endfor %}
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© <span data-year></span> {{ prof_nome }}. Todos os direitos reservados. · <a href="politica-de-privacidade.html">Política de privacidade</a> · <a href="#inicio">Voltar ao topo ↑</a></p>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <div class="wa-float__bubble" hidden>
+    <button class="wa-float__close" aria-label="Fechar">×</button>
+    <strong>Olá! 👋</strong>
+    <p>Pensando em reformar? Mande fotos do espaço e peça seu orçamento pelo WhatsApp.</p>
+  </div>
+  <a class="wa-float__btn" href="{{ WA_LINK }}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">{{ WA_SVG | safe }}</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

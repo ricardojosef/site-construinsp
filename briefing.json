@@ -1,0 +1,164 @@
+{
+  "_comentario": "Briefing do site Construinsp. Fatos tirados do Instagram @construinsp (bio + legendas), ver briefing/fonte.md. Build: py -X utf8 tools/build.py briefing.json site",
+  "tema": "noir",
+  "cores": { "accent": "#2bb8c9", "accent_2": "#8fdde6", "on_accent": "#04121c", "bg": "#060d14", "bg_2": "#0a1520", "bg_3": "#0f1d2a" },
+  "preloader": false,
+  "monograma": "C",
+
+  "nome": "Construinsp Engenharia",
+  "titulo_profissional": "Engenharia | Reformas",
+  "especialidade": "Reformas residenciais, comerciais e prediais",
+  "registro": "",
+  "cidade": "Porto Alegre e região",
+  "dominio": "",
+  "instagram": "construinsp",
+  "whatsapp": "5551996976836",
+  "whatsapp_msg": "Olá, Construinsp! Vim pelo site e gostaria de um orçamento para minha reforma.",
+  "email": "",
+
+  "seo": {
+    "title": "Construinsp Engenharia | Reformas em Porto Alegre e região",
+    "description": "Reformas de apartamentos, casas, espaços comerciais e fachadas em Porto Alegre e região. Engenharia, planejamento e acabamento. Peça seu orçamento."
+  },
+
+  "hero": {
+    "titulo": "Reformas que",
+    "destaque": "valorizam",
+    "subtitulo": "Apartamentos, casas, espaços comerciais e prédios em Porto Alegre e Região Metropolitana. Engenharia e planejamento da demolição ao acabamento fino.",
+    "cta_primario": "Pedir meu orçamento",
+    "cta_secundario": "Ver antes e depois",
+    "imagem": "img/hero.webp",
+    "imagem_mobile": "img/hero-m.webp",
+    "alt": "Sala de apartamento reformado com forro de gesso e iluminação embutida",
+    "badges": [
+      { "titulo": "Residencial · Comercial", "texto": "e predial" },
+      { "titulo": "POA e região", "texto": "e Balneário Camboriú" },
+      { "titulo": "Orçamentos abertos", "texto": "fale pelo WhatsApp", "ponto": true }
+    ]
+  },
+
+  "beneficios": {
+    "eyebrow": "Por que a Construinsp",
+    "titulo": "Sua obra com quem cuida de cada",
+    "destaque": "detalhe",
+    "subtitulo": "Reformar não precisa ser sinônimo de dor de cabeça. Você acompanha o resultado; a gestão da obra fica com a gente.",
+    "itens": [
+      { "icone": "hardhat", "titulo": "Gestão completa da obra", "texto": "Cuidamos de cada etapa, da demolição ao acabamento, para você não precisar coordenar equipes." },
+      { "icone": "clipboard", "titulo": "Planejamento antes de quebrar", "texto": "Escopo e etapas definidos antes de começar, para mais previsibilidade no seu investimento." },
+      { "icone": "ruler", "titulo": "Precisão no acabamento", "texto": "Alinhamento de piso, revestimentos, gesso e iluminação executados com rigor técnico." },
+      { "icone": "trend", "titulo": "Valorização do imóvel", "texto": "Uma reforma bem planejada traz conforto hoje e um patrimônio mais valorizado amanhã." }
+    ]
+  },
+
+  "tratamentos": {
+    "eyebrow": "Serviços",
+    "titulo": "O que podemos",
+    "destaque": "transformar",
+    "itens": [
+      { "categoria": "Residencial", "titulo": "Reforma de apartamentos", "texto": "Reforma completa ou por ambientes, do imóvel antigo ao apartamento pronto para morar.", "tags": ["Completa", "Por ambiente", "Chave na mão"], "imagem": "img/apartamento.webp" },
+      { "categoria": "Residencial", "titulo": "Banheiros e lavabos", "texto": "Troca de revestimentos, louças, bancadas, box e iluminação, com impermeabilização cuidadosa.", "tags": ["Revestimento", "Bancada", "Box"], "imagem": "img/banheiro.webp" },
+      { "categoria": "Residencial", "titulo": "Cozinhas", "texto": "Novo layout, bancadas, revestimentos e instalações pensadas para o seu dia a dia.", "tags": ["Layout", "Bancadas", "Instalações"], "imagem": "img/cozinha.webp" },
+      { "categoria": "Acabamento", "titulo": "Gesso, forro e iluminação", "texto": "Forros rebaixados, sancas com LED e iluminação embutida que mudam a cara do ambiente.", "tags": ["Sanca", "LED", "Rebaixo"], "imagem": "img/gesso.webp" },
+      { "categoria": "Acabamento", "titulo": "Pisos e revestimentos", "texto": "Porcelanato de grande formato, cerâmica e madeira com alinhamento preciso em cada peça.", "tags": ["Porcelanato", "Cerâmica", "Madeira"], "imagem": "img/piso.webp" },
+      { "categoria": "Acabamento", "titulo": "Painéis e boiseries", "texto": "Paredes com painéis, molduras e pintura que dão personalidade ao ambiente.", "tags": ["Molduras", "Pintura", "Painéis"], "imagem": "img/acabamento.webp" },
+      { "categoria": "Residencial", "titulo": "Reforma de casas", "texto": "Áreas internas, fachadas e pátios renovados para a casa ganhar vida nova.", "tags": ["Interna", "Externa", "Pátio"], "imagem": "img/casa.webp" },
+      { "categoria": "Comercial", "titulo": "Espaços comerciais", "texto": "Escolas, lojas e escritórios reformados com planejamento para o seu negócio.", "tags": ["Escolas", "Lojas", "Escritórios"], "imagem": "", "icone": "building" },
+      { "categoria": "Predial", "titulo": "Fachadas e condomínios", "texto": "Renovação de fachadas e áreas comuns, com modernidade, segurança e valorização do edifício.", "tags": ["Fachada", "Áreas comuns", "Por etapas"], "imagem": "", "icone": "home" },
+      { "categoria": "Técnico", "titulo": "Vistoria", "texto": "Avaliação técnica do imóvel para entender o que precisa ser feito antes da obra.", "tags": ["Avaliação", "Engenharia", "Antes da obra"], "imagem": "", "icone": "clipboard" }
+    ]
+  },
+
+  "resultados": {
+    "eyebrow": "Antes e depois",
+    "titulo": "Arraste e veja a",
+    "destaque": "transformação",
+    "subtitulo": "Obras reais entregues pela Construinsp em Porto Alegre.",
+    "comparacoes": [
+      { "antes": "img/antes-banheiro.webp", "depois": "img/depois-banheiro.webp", "legenda": "Banheiro", "local": "Auxiliadora · POA" },
+      { "antes": "img/antes-parede.webp", "depois": "img/depois-parede.webp", "legenda": "Parede com painel", "local": "Auxiliadora · POA" },
+      { "antes": "img/antes-sala.webp", "depois": "img/depois-sala.webp", "legenda": "Sala com piso de madeira", "local": "Porto Alegre" }
+    ]
+  },
+
+  "sobre": {
+    "eyebrow": "Quem somos",
+    "titulo": "Prazer, somos a",
+    "destaque": "Construinsp",
+    "paragrafos": [
+      "Somos uma empresa de engenharia especializada em reformas. Muita gente olha para um imóvel antigo e só vê problemas; nós enxergamos oportunidade de valorização e de qualidade de vida.",
+      "Do apartamento na Auxiliadora à fachada de um edifício, de uma escola a um projeto em Punta del Este, cuidamos de cada etapa com planejamento, dedicação e parceria com o cliente."
+    ],
+    "imagem": "img/sobre.webp",
+    "alt": "Quarto reformado com sanca iluminada e piso vinílico",
+    "cta": "Quero conversar sobre minha obra",
+    "formacao_titulo": "Nossa trajetória",
+    "formacao": [
+      { "ano": "2021", "titulo": "Apartamento Morfeu", "texto": "Reforma completa de apartamento, uma das primeiras obras mostradas no nosso Instagram." },
+      { "ano": "2023", "titulo": "Punta del Este", "texto": "Projeto único no Uruguai, nossa primeira obra fora do Brasil." },
+      { "ano": "2025", "titulo": "Edifício Reno", "texto": "Renovação da fachada e reforma de uma escola de inglês em Porto Alegre." },
+      { "ano": "2026", "titulo": "Balneário Camboriú", "texto": "Passamos a atender também o litoral catarinense." }
+    ]
+  },
+
+  "para_quem": {
+    "eyebrow": "Para quem é",
+    "titulo": "Sua obra é com a gente se você",
+    "destaque": "quer…",
+    "itens": [
+      "Modernizar um apartamento antigo e valorizar o seu patrimônio",
+      "Reformar sem precisar gerenciar pedreiro, eletricista e gesseiro",
+      "Renovar a fachada ou as áreas comuns do condomínio",
+      "Adaptar uma loja, escola ou escritório para o seu negócio"
+    ]
+  },
+
+  "faq": {
+    "eyebrow": "Dúvidas",
+    "titulo": "Perguntas",
+    "destaque": "frequentes",
+    "itens": [
+      { "p": "Como peço um orçamento?", "r": "Pelo formulário abaixo ou direto no WhatsApp (51) 99697-6836. Mande fotos do espaço e conte o que você imagina; a partir daí combinamos os próximos passos." },
+      { "p": "Quais tipos de obra vocês fazem?", "r": "Reformas residenciais (apartamentos, casas, banheiros, cozinhas), comerciais (lojas, escolas, escritórios) e prediais, como fachadas e áreas comuns." },
+      { "p": "Em quais cidades vocês atendem?", "r": "Porto Alegre e Região Metropolitana. Desde 2026, também atendemos Balneário Camboriú (SC)." },
+      { "p": "Vocês cuidam da obra do início ao fim?", "r": "Sim. Cuidamos de cada etapa, da demolição ao acabamento fino, para você não precisar se preocupar com a gestão da obra." },
+      { "p": "Dá para reformar só um ambiente?", "r": "Sim. Fazemos desde a reforma de um banheiro ou de uma parede até a reforma completa do imóvel." },
+      { "p": "Quanto tempo leva uma reforma?", "r": "Depende do tamanho e do escopo da obra. O prazo é combinado com você junto com o orçamento." }
+    ]
+  },
+
+  "local_titulo": "Reformas em Porto Alegre e no",
+  "local_destaque": "litoral",
+  "locais": [
+    {
+      "nome": "Porto Alegre e Região Metropolitana",
+      "bairro": "Porto Alegre",
+      "endereco": "Capital e cidades vizinhas",
+      "cidade": "Rio Grande do Sul",
+      "maps_url": "https://maps.google.com/?q=Porto+Alegre+RS",
+      "maps_embed": "https://www.google.com/maps?q=Porto+Alegre+RS&z=10&output=embed"
+    },
+    {
+      "nome": "Balneário Camboriú",
+      "bairro": "Balneário Camboriú",
+      "endereco": "Litoral norte catarinense",
+      "cidade": "Santa Catarina",
+      "maps_url": "https://maps.google.com/?q=Balneario+Camboriu+SC",
+      "maps_embed": "https://www.google.com/maps?q=Balneario+Camboriu+SC&z=12&output=embed"
+    }
+  ],
+
+  "agendamento": {
+    "eyebrow": "Orçamento",
+    "titulo": "Toda reforma começa com uma",
+    "destaque": "conversa",
+    "subtitulo": "Preencha em 30 segundos e continue pelo WhatsApp. Se puder, já mande fotos do espaço por lá.",
+    "interesses": ["Reforma de apartamento", "Reforma de casa", "Banheiro", "Cozinha", "Espaço comercial", "Fachada / condomínio", "Vistoria", "Outro"],
+    "periodos": ["Manhã", "Tarde", "Qualquer horário"],
+    "garantias": ["Atendimento direto pelo WhatsApp", "Orçamento de acordo com o seu projeto", "Gestão da obra da demolição ao acabamento"],
+    "imagem_fundo": "img/obra.webp"
+  },
+
+  "rodape": {
+    "tagline": "Transformando espaços, valorizando patrimônios."
+  }
+}
